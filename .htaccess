@@ -1,0 +1,7 @@
+# Sends addresses from the old WordPress site to their new pages.
+ErrorDocument 404 /404.html
+RedirectMatch 301 ^/category/homilies/?$ /categories/homilies/
+RedirectMatch 301 ^/tag/yeara/?$ /tags/liturgical-year-a/
+RedirectMatch 301 ^/tag/(mass-of-thanksgiving|ordinary-time)/?$ /tags/$1/
+RedirectMatch 301 ^/feed/?$ /feed.xml
+RedirectMatch 301 ^/2026/08/?$ /archives/

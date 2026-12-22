@@ -216,6 +216,9 @@ compress_html:
   ignore:
     envs: [development]
 
+include:
+  - .htaccess # redirects from the old WordPress addresses
+
 exclude:
   - "*.gem"
   - "*.gemspec"
