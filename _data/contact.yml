@@ -1,0 +1,6 @@
+# The small icons at the bottom of the sidebar.
+# More options: https://github.com/cotes2020/chirpy-starter/blob/main/_data/contact.yml
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true
