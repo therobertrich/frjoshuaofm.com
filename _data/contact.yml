@@ -4,3 +4,8 @@
 - type: rss
   icon: "fas fa-rss"
   noblank: true
+
+# The "type" is the name that screen readers announce.
+- type: Province of Our Lady of Guadalupe
+  icon: "icon-friars"
+  url: "https://friars.us/"
