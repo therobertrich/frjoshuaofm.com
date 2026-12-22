@@ -1,0 +1,58 @@
+# Builds the site from "main" and saves the finished pages to the "build" branch.
+# Hostinger copies the "build" branch to the website.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the site files
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4
+          bundler-cache: true
+
+      - name: Build the site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Check the finished pages
+        run: bundle exec htmlproofer _site --disable-external
+
+      - name: Save the finished pages to the build branch
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/build-index"
+          git --work-tree=_site add --all --force
+          tree=$(git write-tree)
+          parent=()
+          if git fetch origin build; then
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+              echo "Nothing changed, so there is nothing to publish."
+              exit 0
+            fi
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Publish ${GITHUB_SHA:0:7}")
+          git push origin "$commit:refs/heads/build"
