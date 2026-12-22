@@ -5,3 +5,13 @@ RedirectMatch 301 ^/tag/yeara/?$ /tags/liturgical-year-a/
 RedirectMatch 301 ^/tag/(mass-of-thanksgiving|ordinary-time)/?$ /tags/$1/
 RedirectMatch 301 ^/feed/?$ /feed.xml
 RedirectMatch 301 ^/2026/08/?$ /archives/
+
+# Asks browsers to check for a newer copy on every visit.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json|xml|ico|png|jpg|svg|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
